@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 
 const db = getDatabase();
 const OWNER_EMAIL = (process.env.OWNER_EMAIL || "dominickh112004@gmail.com").trim().toLowerCase();
-const APP_URL = (process.env.APP_URL || process.env.URL || "https://redwood-grill.netlify.app").replace(/\\/$/, "");
+const APP_URL = (process.env.APP_URL || process.env.URL || "https://redwood-grill.netlify.app").replace(/\/$/, "");
 const SESSION_COOKIE = "rg_session";
 const SESSION_MS = 8 * 60 * 60 * 1000;
 const menuPromise = readFile(new URL("./menu.json", import.meta.url), "utf8").then(JSON.parse);
@@ -113,7 +113,8 @@ async function handler(request) {
   if(path==="/api/register"&&method==="POST"){
     if(!await rateLimit(request,"register",12,900)) return json({error:"Too many attempts. Please try again later."},429);
     const b=await bodyJson(request),email=String(b.email||"").trim().toLowerCase(),username=String(b.username||"").trim(),password=String(b.password||"");
-    if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return json({error:"Enter a valid email."},400);
+    const emailParts=email.split("@");
+    if(emailParts.length!==2||!emailParts[0]||!emailParts[1].includes(".")||email.split("").some(ch=>ch.charCodeAt(0)<=32)) return json({error:"Enter a valid email."},400);
     if(username.length<3||username.length>24||!/^[a-zA-Z0-9_.-]+$/.test(username)) return json({error:"Username must be 3–24 characters and use letters, numbers, dots, dashes, or underscores."},400);
     if(password.length<12||password.length>128) return json({error:"Password must be at least 12 characters."},400);
     const passwordHash=await bcrypt.hash(password,12),role=email===OWNER_EMAIL?"owner":"customer";
@@ -136,7 +137,7 @@ async function handler(request) {
   if(path==="/api/logout"&&method==="POST"){
     if(!session) return json({ok:true},200,{"set-cookie":clearCookie()});
     await db.pool.query("DELETE FROM sessions WHERE session_hash=$1",[session.session_hash]);
-    return json({ok:true},{200,headers:{"set-cookie":clearCookie()}});
+    return json({ok:true},200,{"set-cookie":clearCookie()});
   }
   if(path==="/api/fundraiser/checkout"&&method==="POST"){
     if(!await rateLimit(request,"fundraiser-checkout",8,3600)) return json({error:"Too many checkout attempts. Please try again later."},429);

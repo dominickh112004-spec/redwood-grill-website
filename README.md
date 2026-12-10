@@ -1,63 +1,60 @@
 # Redwood Grill Website
 
-A standalone Node.js website project for Redwood Grill.
+Redwood Grill is deployed through **GitHub + Netlify only**. The public site is served from `public/`; the API runs as a Netlify Function; persistent application data is stored in Netlify Database (PostgreSQL).
 
-## Included
-- Responsive public website with Redwood Grill branding, menu categories, item descriptions and prices.
-- Public menu is informational only. All food items are marked unavailable; there is no cart, order, food checkout, or food payment route.
-- Customer account registration and login with unique email and username, bcrypt password hashing, session cookies, rate limiting, and CSRF protection.
-- Owner role assigned server-side only to `dominickh112004@gmail.com`.
-- Private owner dashboard to view Live Stripe products/prices and verified fundraiser contributions.
-- Fundraiser contribution flow using Stripe-hosted Checkout Sessions. Contribution amounts: $5–$5,000 USD.
-- Stripe webhook signature verification, replay tolerance, event deduplication, and paid-only contribution counting.
-- All menu prices created by the owner dashboard are created inactive.
-- No public recipes, ingredient formulas, kitchen instructions, or kitchen manuals.
+## Current safeguards
 
-## Important payment status
-Fundraiser checkout is implemented but **will not accept payments until the Live Stripe API key and webhook signing secret are configured on the server**. Food ordering and menu purchases remain disabled in code.
+- Menu is informational only. Items are marked unavailable; food ordering, carts, menu purchases, and food checkout are disabled.
+- Fundraiser checkout is a separate Stripe-hosted flow and accepts only Stripe Live credentials.
+- Contributions are counted only after a verified Stripe webhook confirms the Checkout Session is paid. Webhook event IDs and Checkout Session IDs are deduplicated.
+- Owner access is assigned server-side only to `dominickh112004@gmail.com`.
+- Customer registration uses separate email and username fields, bcrypt password hashing, secure HTTP-only sessions, CSRF protection, and server-side rate limits.
+- Owner dashboard reads the Stripe catalog and verified fundraiser contributions. Price creation is inactive-only.
+- No recipes, ingredient formulas, preparation instructions, or kitchen manuals are published.
 
-Fundraiser copy discloses that contributions support a for-profit startup, are not tax-deductible, do not buy equity, and provide no financial return. Confirm this wording and your refund/cancellation policy before publishing.
+## Netlify deployment
 
-## Run locally
-1. Install Node.js 20 or newer.
-2. Copy `.env.example` to `.env`.
-3. Set a long random `SESSION_SECRET`.
-4. Run `npm install`.
-5. Run `npm start`.
-6. Open `http://localhost:3000`.
+The repository is configured with `netlify.toml`:
 
-The local SQLite database and sessions are created in `data/`.
+- Publish directory: `public`
+- Functions directory: `netlify/functions`
+- API function route: `/api/*`
+- Owner dashboard route: `/admin`
 
-## Configure Live Stripe fundraiser payments
-On the production server only, set:
-- `STRIPE_SECRET_KEY`: a Live restricted API key with only the Checkout Session create permissions needed by this website. Never put it in frontend files or commit it.
-- `STRIPE_WEBHOOK_SECRET`: the signing secret for the production webhook endpoint.
-- `APP_URL`: the final HTTPS website URL.
-- `SESSION_SECRET`: a strong random secret.
-- `NODE_ENV=production`.
+Netlify Database is provisioned and migrated by Netlify when `@netlify/database` is installed and the project deploys. The schema migration is in `netlify/database/migrations/`. Do not manually run SQL against the hosted database or rewrite an already-applied migration; add a new migration for later schema changes.
 
-In the Live Stripe Dashboard, create a webhook endpoint:
-`https://YOUR-DOMAIN/api/stripe/webhook`
+For local development, install Node.js 20.12.2 or newer and Netlify CLI 26 or newer, then run:
+
+```sh
+npm install
+netlify dev
+```
+
+## Netlify environment variables
+
+Configure these in Netlify's site environment-variable settings. Never commit secret values or paste them into chat.
+
+- `OWNER_EMAIL`: `dominickh112004@gmail.com`
+- `APP_URL`: the final HTTPS Netlify site URL or custom domain
+- `STRIPE_SECRET_KEY`: a Stripe **Live** secret or restricted key beginning with `sk_live_` or `rk_live_`
+- `STRIPE_WEBHOOK_SECRET`: the signing secret for the production webhook endpoint
+
+The API rejects Stripe test-mode keys. The fundraiser stays unavailable until both Live secrets are configured.
+
+Create the Stripe Live webhook endpoint at:
+
+`https://YOUR-SITE-DOMAIN/api/stripe/webhook`
 
 Subscribe to:
 - `checkout.session.completed`
 - `checkout.session.async_payment_succeeded`
 
-Copy its signing secret to the server's secret manager/environment setting. Verify the endpoint using Stripe's webhook test tools before opening contributions publicly. Do not enable Stripe Tax until business address and registration settings are complete.
+Use the webhook signing secret from that Live endpoint. Do not enable Stripe Tax until the business address and registration details are ready.
 
-## Before public launch
-- Choose and configure a hosting provider and domain.
-- Configure HTTPS and persistent storage for SQLite (or migrate to managed PostgreSQL for multi-instance hosting).
-- Configure the Live Stripe key and webhook secret in hosting secrets.
-- Confirm the campaign target, use of funds, refund policy, contact email, privacy policy, and terms.
-- Review applicable laws and tax treatment with a qualified professional. Do not describe contributions as charitable or tax-deductible.
-- Test successful, cancelled, failed, duplicate, and delayed payment webhook cases.
-- Verify owner registration for the exact owner email and verify a different email receives only customer access.
-- Keep food ordering disabled until separately authorized.
+## Before enabling fundraiser payments
 
-## Security notes
-- Stripe secrets are server-side only.
-- The app uses Stripe-hosted Checkout; it does not collect card numbers.
-- The webhook handler verifies the Stripe signature and only counts `payment_status=paid`.
-- A restricted key is preferred over a full-access secret key.
-- Use a persistent encrypted secret store on your hosting platform.
+Confirm the final campaign description, use of funds, refund/cancellation policy, contact details, privacy policy, and terms. Contributions support a for-profit startup, are not charitable or tax-deductible, do not purchase equity, and provide no financial return.
+
+## Launch restrictions
+
+Do not enable food ordering, menu purchases, cart functionality, or food checkout until the owner explicitly authorizes the launch. Menu prices remain inactive. DoorDash setup is a later launch task.

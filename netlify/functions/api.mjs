@@ -99,7 +99,7 @@ async function handler(request) {
   if(path==="/api/stripe/webhook"&&method==="POST") return webhook(request);
   let session=await currentSession(request);
   if(path==="/api/csrf"&&method==="GET"){
-    if(!session){const s=await createSession();return json({token:s.csrf},{200:{},headers:{}}).then?new Response(JSON.stringify({token:s.csrf}),{headers:{"content-type":"application/json","cache-control":"no-store","set-cookie":setCookie(s.raw)}}):json({token:s.csrf});}
+    if(!session){const s=await createSession();return json({token:s.csrf},200,{"set-cookie":setCookie(s.raw)});}
     return json({token:session.csrf_token});
   }
   if(path==="/api/status"&&method==="GET") return json({user:session?.user_id?{id:session.user_id,email:session.email,username:session.username,role:session.role}:null,foodOrderingEnabled:false,menuPurchasesEnabled:false,fundraiserPaymentsEnabled:Boolean(process.env.STRIPE_WEBHOOK_SECRET&&(process.env.STRIPE_SECRET_KEY||"").match(/^(sk_live_|rk_live_)/)),stripeConfigured:Boolean(process.env.STRIPE_WEBHOOK_SECRET&&(process.env.STRIPE_SECRET_KEY||"").match(/^(sk_live_|rk_live_)/))});
@@ -121,7 +121,7 @@ async function handler(request) {
       const r=await db.pool.query("INSERT INTO users(email,username,password_hash,role) VALUES($1,$2,$3,$4) RETURNING id,email,username,role",[email,username,passwordHash,role]);
       if(session) await db.pool.query("DELETE FROM sessions WHERE session_hash=$1",[session.session_hash]);
       const s=await createSession(r.rows[0].id);
-      return json({user:r.rows[0],csrfToken:s.csrf},{201,headers:{"set-cookie":setCookie(s.raw)}});
+      return json({user:r.rows[0],csrfToken:s.csrf},201,{"set-cookie":setCookie(s.raw)});
     } catch(e) { if(e.code==="23505") return json({error:"That email or username is already registered."},409); throw e; }
   }
   if(path==="/api/login"&&method==="POST"){
@@ -131,10 +131,10 @@ async function handler(request) {
     const u=r.rows[0];if(!u||!(await bcrypt.compare(password,u.password_hash))) return json({error:"Email/username or password is incorrect."},401);
     if(session) await db.pool.query("DELETE FROM sessions WHERE session_hash=$1",[session.session_hash]);
     const s=await createSession(u.id);
-    return json({user:{id:u.id,email:u.email,username:u.username,role:u.role},csrfToken:s.csrf},{200,headers:{"set-cookie":setCookie(s.raw)}});
+    return json({user:{id:u.id,email:u.email,username:u.username,role:u.role},csrfToken:s.csrf},200,{"set-cookie":setCookie(s.raw)});
   }
   if(path==="/api/logout"&&method==="POST"){
-    if(!session) return json({ok:true},{200,headers:{"set-cookie":clearCookie()}});
+    if(!session) return json({ok:true},200,{"set-cookie":clearCookie()});
     await db.pool.query("DELETE FROM sessions WHERE session_hash=$1",[session.session_hash]);
     return json({ok:true},{200,headers:{"set-cookie":clearCookie()}});
   }

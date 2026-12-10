@@ -1,0 +1,498 @@
+[
+  {
+    "name": "The Redwood Classic",
+    "category": "Burgers & Melts",
+    "description": "Quarter-pound flame-grilled beef patty, American cheese, shredded lettuce, tomato, dill pickles, diced onion, and Redwood House Sauce on a toasted brioche bun.",
+    "prices": [
+      {
+        "label": "Sandwich",
+        "amount": 749
+      },
+      {
+        "label": "Combo",
+        "amount": 1149
+      }
+    ],
+    "limited": false
+  },
+  {
+    "name": "Double Timber Burger",
+    "category": "Burgers & Melts",
+    "description": "Two quarter-pound beef patties, double cheddar cheese, smoky bacon, crispy onion strings, and sweet-and-smoky BBQ sauce.",
+    "prices": [
+      {
+        "label": "Sandwich",
+        "amount": 1029
+      },
+      {
+        "label": "Combo",
+        "amount": 1429
+      }
+    ],
+    "limited": false
+  },
+  {
+    "name": "Smokehouse Patty Melt",
+    "category": "Burgers & Melts",
+    "description": "Beef patty, melted Swiss and American cheese, and caramelized grilled onions on thick-cut toasted sourdough.",
+    "prices": [
+      {
+        "label": "Sandwich",
+        "amount": 879
+      },
+      {
+        "label": "Combo",
+        "amount": 1279
+      }
+    ],
+    "limited": false
+  },
+  {
+    "name": "Mushroom & Swiss Burger",
+    "category": "Burgers & Melts",
+    "description": "Beef patty topped with roasted garlic mushrooms, melted Swiss cheese, and peppercorn mayo.",
+    "prices": [
+      {
+        "label": "Sandwich",
+        "amount": 899
+      },
+      {
+        "label": "Combo",
+        "amount": 1299
+      }
+    ],
+    "limited": false
+  },
+  {
+    "name": "Redwood Jr.",
+    "category": "Burgers & Melts",
+    "description": "Single smash patty, American cheese, pickles, ketchup, and mustard on a soft sesame bun.",
+    "prices": [
+      {
+        "label": "Sandwich",
+        "amount": 469
+      },
+      {
+        "label": "Combo",
+        "amount": 869
+      }
+    ],
+    "limited": false
+  },
+  {
+    "name": "Crispy Timber Chicken",
+    "category": "Chicken & Sandwiches",
+    "description": "Hand-breaded buttermilk chicken breast, thick-cut dill pickles, and creamy honey-dijon mayo on a toasted brioche bun.",
+    "prices": [
+      {
+        "label": "Entr\u00e9e",
+        "amount": 829
+      },
+      {
+        "label": "Combo",
+        "amount": 1229
+      }
+    ],
+    "limited": false
+  },
+  {
+    "name": "Spicy Blaze Chicken",
+    "category": "Chicken & Sandwiches",
+    "description": "Crispy chicken breast dipped in Nashville-style cayenne glaze, topped with cool coleslaw and pickles.",
+    "prices": [
+      {
+        "label": "Entr\u00e9e",
+        "amount": 879
+      },
+      {
+        "label": "Combo",
+        "amount": 1279
+      }
+    ],
+    "limited": false
+  },
+  {
+    "name": "Grilled Ranch Club",
+    "category": "Chicken & Sandwiches",
+    "description": "Flame-grilled chicken breast, smoky bacon, Swiss cheese, lettuce, tomato, and buttermilk ranch on a toasted bun.",
+    "prices": [
+      {
+        "label": "Entr\u00e9e",
+        "amount": 929
+      },
+      {
+        "label": "Combo",
+        "amount": 1329
+      }
+    ],
+    "limited": false
+  },
+  {
+    "name": "3-Piece Tender Box",
+    "category": "Chicken & Sandwiches",
+    "description": "Three crispy all-white-meat chicken tenders served with Texas toast and your choice of dipping sauce.",
+    "prices": [
+      {
+        "label": "Entr\u00e9e",
+        "amount": 849
+      },
+      {
+        "label": "Combo",
+        "amount": 1249
+      }
+    ],
+    "limited": false
+  },
+  {
+    "name": "5-Piece Tender Box",
+    "category": "Chicken & Sandwiches",
+    "description": "Five crispy chicken tenders served with Texas toast and two dipping sauces.",
+    "prices": [
+      {
+        "label": "Entr\u00e9e",
+        "amount": 1129
+      },
+      {
+        "label": "Combo",
+        "amount": 1529
+      }
+    ],
+    "limited": false
+  },
+  {
+    "name": "Seasoned Fries",
+    "category": "Sides & Snacks",
+    "description": "Skin-on fries tossed in sea salt and light cracked pepper.",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 349
+      },
+      {
+        "label": "Large",
+        "amount": 449
+      }
+    ],
+    "limited": false
+  },
+  {
+    "name": "Loaded Timber Fries",
+    "category": "Sides & Snacks",
+    "description": "Seasoned fries topped with warm cheddar sauce, chopped bacon, and green onions.",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 629
+      }
+    ],
+    "limited": false
+  },
+  {
+    "name": "Beer-Battered Onion Rings",
+    "category": "Sides & Snacks",
+    "description": "Thick-cut sweet onions fried golden crisp.",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 429
+      },
+      {
+        "label": "Large",
+        "amount": 549
+      }
+    ],
+    "limited": false
+  },
+  {
+    "name": "White Cheddar Cheese Curds",
+    "category": "Sides & Snacks",
+    "description": "Breaded Wisconsin white cheddar curds served with buttermilk ranch.",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 579
+      }
+    ],
+    "limited": false
+  },
+  {
+    "name": "Side Garden Salad",
+    "category": "Sides & Snacks",
+    "description": "Crisp romaine, cherry tomatoes, shredded cheddar, and croutons with choice of dressing.",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 449
+      }
+    ],
+    "limited": false
+  },
+  {
+    "name": "Fountain Drinks",
+    "category": "Drinks & Shakes",
+    "description": "Coca-Cola, Diet Coke, Sprite, Dr Pepper, Root Beer, or Minute Maid Lemonade.",
+    "prices": [
+      {
+        "label": "Small",
+        "amount": 249
+      },
+      {
+        "label": "Medium",
+        "amount": 289
+      },
+      {
+        "label": "Large",
+        "amount": 329
+      }
+    ],
+    "limited": false
+  },
+  {
+    "name": "Fresh-Brewed Iced Tea",
+    "category": "Drinks & Shakes",
+    "description": "Sweet or unsweetened black tea.",
+    "prices": [
+      {
+        "label": "Medium",
+        "amount": 269
+      },
+      {
+        "label": "Large",
+        "amount": 309
+      }
+    ],
+    "limited": false
+  },
+  {
+    "name": "Hand-Spun Shakes",
+    "category": "Drinks & Shakes",
+    "description": "Vanilla Bean, Rich Chocolate, Strawberry, or Salted Caramel topped with whipped cream.",
+    "prices": [
+      {
+        "label": "All flavors",
+        "amount": 549
+      }
+    ],
+    "limited": false
+  },
+  {
+    "name": "Root Beer Float",
+    "category": "Drinks & Shakes",
+    "description": "Draft-style root beer poured over two scoops of vanilla soft serve.",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 499
+      }
+    ],
+    "limited": false
+  },
+  {
+    "name": "Kids Cheeseburger Meal",
+    "category": "Kids Meals",
+    "description": "Single smash patty with American cheese and pickles, small seasoned fries, and kid-sized drink or apple juice.",
+    "prices": [
+      {
+        "label": "Kids Meal",
+        "amount": 649
+      }
+    ],
+    "limited": false
+  },
+  {
+    "name": "2-Piece Chicken Tender Meal",
+    "category": "Kids Meals",
+    "description": "Two crispy all-white-meat chicken tenders with dipping sauce, small seasoned fries, and kid-sized drink or apple juice.",
+    "prices": [
+      {
+        "label": "Kids Meal",
+        "amount": 699
+      }
+    ],
+    "limited": false
+  },
+  {
+    "name": "Grilled Cheese on Sourdough Meal",
+    "category": "Kids Meals",
+    "description": "Melted American cheese on griddled sourdough bread, small seasoned fries, and kid-sized drink or apple juice.",
+    "prices": [
+      {
+        "label": "Kids Meal",
+        "amount": 599
+      }
+    ],
+    "limited": false
+  },
+  {
+    "name": "The Sequoia Stack",
+    "category": "Grand Opening Specials",
+    "description": "Two flame-grilled beef patties, smoked gouda, thick-cut peppered bacon, bourbon-maple onion jam, and crispy garlic chips on a toasted pretzel bun.",
+    "prices": [
+      {
+        "label": "Entr\u00e9e",
+        "amount": 1049
+      },
+      {
+        "label": "Grand Opening Combo",
+        "amount": 1448
+      }
+    ],
+    "limited": true
+  },
+  {
+    "name": "Campfire Brisket Melt",
+    "category": "Grand Opening Specials",
+    "description": "Slow-smoked chopped beef brisket, sharp white cheddar, tangy apple-cider slaw, and smoky espresso BBQ sauce on grilled Texas toast.",
+    "prices": [
+      {
+        "label": "Entr\u00e9e",
+        "amount": 999
+      },
+      {
+        "label": "Grand Opening Combo",
+        "amount": 1398
+      }
+    ],
+    "limited": true
+  },
+  {
+    "name": "Hot Honey Jalape\u00f1o Chicken",
+    "category": "Grand Opening Specials",
+    "description": "Crispy buttermilk chicken breast glazed in warm wildflower hot honey, topped with pickled jalape\u00f1os, pepper jack cheese, and cool dill crema on a brioche bun.",
+    "prices": [
+      {
+        "label": "Entr\u00e9e",
+        "amount": 929
+      },
+      {
+        "label": "Grand Opening Combo",
+        "amount": 1328
+      }
+    ],
+    "limited": true
+  },
+  {
+    "name": "Triple-Pork Timber Club",
+    "category": "Grand Opening Specials",
+    "description": "Sliced pit ham, crispy bacon, pulled pork, Swiss cheese, honey-mustard aioli, lettuce, and tomato on a toasted ciabatta roll.",
+    "prices": [
+      {
+        "label": "Entr\u00e9e",
+        "amount": 979
+      },
+      {
+        "label": "Grand Opening Combo",
+        "amount": 1378
+      }
+    ],
+    "limited": true
+  },
+  {
+    "name": "Seasoned Waffle-Cut Fries",
+    "category": "Grand Opening Specials",
+    "description": "Crispy lattice-cut potatoes dusted with smoked paprika and sea salt.",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 379
+      },
+      {
+        "label": "Large",
+        "amount": 479
+      }
+    ],
+    "limited": true
+  },
+  {
+    "name": "Brisket & Queso Waffle Fries",
+    "category": "Grand Opening Specials",
+    "description": "Waffle-cut fries smothered in white queso, chopped smoked brisket, diced jalape\u00f1os, and scallions.",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 649
+      }
+    ],
+    "limited": true
+  },
+  {
+    "name": "Fried Dill Pickle Spears",
+    "category": "Grand Opening Specials",
+    "description": "Beer-battered whole dill pickle spears fried golden crisp, served with zesty campfire remoulade.",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 499
+      }
+    ],
+    "limited": true
+  },
+  {
+    "name": "Sweet Corn Hushpuppies",
+    "category": "Grand Opening Specials",
+    "description": "Six golden-fried sweet corn and jalape\u00f1o hushpuppies served with whipped honey butter.",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 449
+      }
+    ],
+    "limited": true
+  },
+  {
+    "name": "Campfire S'mores Shake",
+    "category": "Grand Opening Specials",
+    "description": "Toasted marshmallow and rich chocolate shake blended with graham cracker crumbs, topped with whipped cream and a charred marshmallow.",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 599
+      }
+    ],
+    "limited": true
+  },
+  {
+    "name": "Blackberry Cobbler Shake",
+    "category": "Grand Opening Specials",
+    "description": "Creamy vanilla bean ice cream spun with sweet blackberry compote and brown-sugar cinnamon streusel.",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 599
+      }
+    ],
+    "limited": true
+  },
+  {
+    "name": "Huckleberry Lemonade",
+    "category": "Grand Opening Specials",
+    "description": "Fresh-squeezed lemonade infused with wild mountain huckleberry syrup.",
+    "prices": [
+      {
+        "label": "Medium",
+        "amount": 329
+      },
+      {
+        "label": "Large",
+        "amount": 379
+      }
+    ],
+    "limited": true
+  },
+  {
+    "name": "Spiced Peach Sweet Tea",
+    "category": "Grand Opening Specials",
+    "description": "Fresh-brewed black tea mixed with ripe Georgia peach nectar and a hint of warm cinnamon.",
+    "prices": [
+      {
+        "label": "Medium",
+        "amount": 299
+      },
+      {
+        "label": "Large",
+        "amount": 349
+      }
+    ],
+    "limited": true
+  }
+]

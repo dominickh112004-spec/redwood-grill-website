@@ -1,14 +1,14 @@
 import { getDatabase } from "@netlify/database";
 import bcrypt from "bcryptjs";
 import crypto from "node:crypto";
-import { readFile } from "node:fs/promises";
+import menu from "./menu.json" with { type: "json" };
 
 const db = getDatabase();
 const OWNER_EMAIL = (process.env.OWNER_EMAIL || "dominickh112004@gmail.com").trim().toLowerCase();
 const APP_URL = (process.env.APP_URL || process.env.URL || "https://redwood-grill.netlify.app").replace(/\/$/, "");
 const SESSION_COOKIE = "rg_session";
 const SESSION_MS = 8 * 60 * 60 * 1000;
-const menuPromise = readFile(new URL("./menu.json", import.meta.url), "utf8").then(JSON.parse);
+const menuPromise = Promise.resolve(menu);
 
 function json(data, status=200, headers={}) {
   return new Response(JSON.stringify(data), { status, headers: { "content-type":"application/json; charset=utf-8", "cache-control":"no-store", ...headers } });
